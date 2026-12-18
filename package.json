@@ -1,0 +1,37 @@
+{
+    "name": "colombia-vehicle-lookup",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Apify Actor: Colombia vehicle lookups in bulk (RUNT, SIMIT, SOAT, FASECOLDA) through the PlacApi API.",
+    "keywords": [
+        "apify",
+        "actor",
+        "colombia",
+        "runt",
+        "simit",
+        "soat",
+        "fasecolda",
+        "placa",
+        "vehiculo"
+    ],
+    "homepage": "https://placapi.com",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/placapi/placapi-apify.git"
+    },
+    "license": "MIT",
+    "engines": {
+        "node": ">=22"
+    },
+    "dependencies": {
+        "apify": "^4.0.0"
+    },
+    "scripts": {
+        "start": "node src/main.js",
+        "test": "node --test test/runner.test.js",
+        "simular": "node test/simular.mjs",
+        "generar": "node scripts/generar.mjs",
+        "generar:check": "node scripts/generar.mjs --check"
+    }
+}

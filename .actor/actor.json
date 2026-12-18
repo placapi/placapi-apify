@@ -1,0 +1,20 @@
+{
+    "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification": 1,
+    "name": "colombia-vehicle-lookup",
+    "title": "Colombia Vehicle Lookup: RUNT, SIMIT, SOAT, FASECOLDA",
+    "description": "Look up Colombian vehicles in bulk by plate: RUNT registry record, SIMIT traffic fines, SOAT and technical inspection expiry, FASECOLDA valuation, liens, vehicle tax and theft reports, through the PlacApi API.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "defaultMemoryMbytes": 256,
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md",
+    "changelog": "../CHANGELOG.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    }
+}

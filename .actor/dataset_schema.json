@@ -1,0 +1,42 @@
+{
+    "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "index": { "type": "integer", "description": "Position of the item in the input list." },
+            "endpoint": { "type": "string", "description": "PlacApi endpoint that was called, e.g. multas." },
+            "input": { "type": "object", "description": "The item as it was sent to PlacApi." },
+            "status": { "type": ["integer", "null"], "description": "HTTP status from PlacApi; null if nothing was sent." },
+            "ok": { "type": "boolean", "description": "true when PlacApi returned data (HTTP 2xx)." },
+            "data": { "type": ["object", "null"], "description": "Full JSON response from PlacApi when ok is true." },
+            "error": {
+                "type": ["object", "null"],
+                "description": "code and message when ok is false (e.g. no_credits, propietario_no_coincide, source_error)."
+            },
+            "queriedAt": { "type": "string", "description": "ISO timestamp of the lookup." }
+        },
+        "required": ["index", "endpoint", "input", "ok"]
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["index", "endpoint", "input", "status", "ok", "error", "data", "queriedAt"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "index": { "label": "#", "format": "number" },
+                    "endpoint": { "label": "Lookup", "format": "text" },
+                    "input": { "label": "Input", "format": "object" },
+                    "status": { "label": "HTTP", "format": "number" },
+                    "ok": { "label": "Data", "format": "boolean" },
+                    "error": { "label": "Error", "format": "object" },
+                    "data": { "label": "Response", "format": "object" },
+                    "queriedAt": { "label": "Queried at", "format": "date" }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,120 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "Colombia Vehicle Lookup",
+    "description": "Each item is sent to PlacApi as one query. PlacApi charges its credits per query that returns data; Apify only charges platform usage. Get your API key at https://placapi.com/integracion",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "apiKey": {
+            "title": "PlacApi API key",
+            "type": "string",
+            "description": "Your PlacApi key (starts with pk_live_). Create it at https://placapi.com/integracion. It is stored encrypted and only sent to placapi.com.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "endpoint": {
+            "title": "Lookup",
+            "type": "string",
+            "description": "What to look up for every item. Most RUNT lookups need the plate plus the current owner's ID (docType + docNumber); SIMIT fines, the plate-only record, total loss, theft and liens need just the plate.",
+            "editor": "select",
+            "default": "multas",
+            "enum": [
+                "multas",
+                "consulta",
+                "consulta-full",
+                "consulta-placa",
+                "vehiculo-basico",
+                "apto-traspaso",
+                "impuestos",
+                "avaluo",
+                "avaluo-por-vin",
+                "perdida-total",
+                "reporte-hurto",
+                "garantias-rgm",
+                "accidentes-bogota",
+                "consulta-por-vin",
+                "decodificar-vin",
+                "pico-y-placa",
+                "licencia",
+                "comparendos"
+            ],
+            "enumTitles": [
+                "SIMIT traffic fines by plate · 1 credit",
+                "RUNT vehicle record (plate + owner ID) · 1 credit",
+                "Full report: RUNT, SOAT, inspection, SIMIT, liens, tax, FASECOLDA (plate + owner ID) · 3 credits",
+                "RUNT record, SOAT and inspection by plate only (no owner data) · 10 credits",
+                "Basic vehicle data (plate + owner ID) · 1 credit",
+                "Ownership transfer readiness (plate + owner ID) · 1 credit",
+                "Vehicle tax by year (plate + owner ID) · 2 credits",
+                "FASECOLDA valuation (plate + owner ID) · 1 credit",
+                "FASECOLDA valuation by VIN · 1 credit",
+                "Total loss and insurance claims by plate · 2 credits",
+                "Theft report by plate · 1 credit",
+                "Liens and chattel mortgages by plate · 1 credit",
+                "Traffic accidents in Bogotá by plate · 1 credit",
+                "RUNT vehicle record by VIN · 1 credit",
+                "VIN decoder · 1 credit",
+                "Pico y placa driving restriction · 1 credit",
+                "Driver's licenses by ID number · 1–2 credits",
+                "SIMIT fines by driver ID number · 1 credit"
+            ]
+        },
+        "items": {
+            "title": "Items",
+            "type": "array",
+            "description": "One JSON object per lookup, with the field names of the PlacApi API: placa, docType (CC, CE, NIT, PA, TI, CD, PPT, RC), docNumber, vin, primerApellido, ciudad. Example: [{\"placa\": \"ABC123\", \"docType\": \"CC\", \"docNumber\": \"<owner ID>\"}]. Items missing a required field are reported and not sent.",
+            "editor": "json",
+            "prefill": [
+                {
+                    "placa": "ABC123"
+                }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "placa": {
+                        "title": "Plate",
+                        "type": "string",
+                        "description": "Vehicle plate, e.g. ABC123. Dashes and spaces are ignored."
+                    },
+                    "docType": {
+                        "title": "Owner ID type",
+                        "type": "string",
+                        "description": "CC, CE, NIT, PA, TI, CD, PPT or RC."
+                    },
+                    "docNumber": {
+                        "title": "Owner ID number",
+                        "type": "string",
+                        "description": "ID number of the current owner (a NIT goes without its check digit)."
+                    },
+                    "vin": {
+                        "title": "VIN",
+                        "type": "string",
+                        "description": "Vehicle identification number, for the VIN lookups."
+                    },
+                    "primerApellido": {
+                        "title": "First surname",
+                        "type": "string",
+                        "description": "Optional for driver's licenses; lowers the cost of that lookup."
+                    },
+                    "ciudad": {
+                        "title": "City",
+                        "type": "string",
+                        "description": "Optional for pico y placa and the full report, e.g. Bogotá."
+                    }
+                },
+                "additionalProperties": true
+            }
+        },
+        "plates": {
+            "title": "Plates (shortcut)",
+            "type": "array",
+            "description": "Optional. One plate per line; each becomes an item {\"placa\": ...}. Handy for plate-only lookups such as SIMIT fines.",
+            "editor": "stringList"
+        }
+    },
+    "required": [
+        "apiKey",
+        "endpoint"
+    ]
+}
