@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1 (2026-12-23)
+
+- Costs updated: `consulta-full` is 4 credits (3 for PlacApi accounts created before December 24, 2026).
+
 ## 0.1
 
 - First version: Colombian vehicle lookups through PlacApi (RUNT, SIMIT, SOAT, technical

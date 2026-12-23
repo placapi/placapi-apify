@@ -6,7 +6,7 @@ export const OPENAPI_VERSION = "1.0.0";
 export const ENDPOINTS = {
     "multas": {"path":"/multas","credits":1,"required":["placa"],"summary":"Multas SIMIT","title":"SIMIT traffic fines by plate"},
     "consulta": {"path":"/consulta","credits":1,"required":["placa","docType","docNumber"],"summary":"Consulta vehicular (RUNT)","title":"RUNT vehicle record (plate + owner ID)"},
-    "consulta-full": {"path":"/consulta-full","credits":3,"required":["placa","docType","docNumber"],"summary":"Consulta full (todo en uno)","title":"Full report: RUNT, SOAT, inspection, SIMIT, liens, tax, FASECOLDA (plate + owner ID)"},
+    "consulta-full": {"path":"/consulta-full","credits":4,"required":["placa","docType","docNumber"],"summary":"Consulta full (todo en uno)","title":"Full report: RUNT, SOAT, inspection, SIMIT, liens, tax, FASECOLDA (plate + owner ID)"},
     "consulta-placa": {"path":"/consulta-placa","credits":10,"required":["placa"],"summary":"Ficha técnica, SOAT y tecnomecánica por placa","title":"RUNT record, SOAT and inspection by plate only (no owner data)"},
     "vehiculo-basico": {"path":"/vehiculo-basico","credits":1,"required":["placa","docType","docNumber"],"summary":"Vehículo básico (liviano)","title":"Basic vehicle data (plate + owner ID)"},
     "apto-traspaso": {"path":"/apto-traspaso","credits":1,"required":["placa","docType","docNumber"],"summary":"Apto para traspaso","title":"Ownership transfer readiness (plate + owner ID)"},

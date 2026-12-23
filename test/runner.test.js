@@ -223,7 +223,7 @@ test('limpiarItem recorta y descarta vacíos', () => {
 });
 
 test('el catálogo sale del OpenAPI', () => {
-    assert.equal(ENDPOINTS['consulta-full'].credits, 3);
+    assert.equal(ENDPOINTS['consulta-full'].credits, 4);
     assert.deepEqual(ENDPOINTS.consulta.required, ['placa', 'docType', 'docNumber']);
     assert.deepEqual(ENDPOINTS.multas.required, ['placa']);
 });

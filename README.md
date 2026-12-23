@@ -134,7 +134,7 @@ run's key-value store. The Actor runs two lookups at a time.
 |---|---|---|---|
 | `multas` | SIMIT traffic fines by plate | 1 | `placa` |
 | `consulta` | RUNT vehicle record (plate + owner ID) | 1 | `placa`, `docType`, `docNumber` |
-| `consulta-full` | Full report: RUNT, SOAT, inspection, SIMIT, liens, tax, FASECOLDA (plate + owner ID) | 3 | `placa`, `docType`, `docNumber` |
+| `consulta-full` | Full report: RUNT, SOAT, inspection, SIMIT, liens, tax, FASECOLDA (plate + owner ID) | 4 | `placa`, `docType`, `docNumber` |
 | `consulta-placa` | RUNT record, SOAT and inspection by plate only (no owner data) | 10 | `placa` |
 | `vehiculo-basico` | Basic vehicle data (plate + owner ID) | 1 | `placa`, `docType`, `docNumber` |
 | `apto-traspaso` | Ownership transfer readiness (plate + owner ID) | 1 | `placa`, `docType`, `docNumber` |
@@ -227,7 +227,7 @@ inválida (401) también se detiene.
 |---|---|---|---|
 | `multas` | Multas SIMIT | 1 | `placa` |
 | `consulta` | Consulta vehicular (RUNT) | 1 | `placa`, `docType`, `docNumber` |
-| `consulta-full` | Consulta full (todo en uno) | 3 | `placa`, `docType`, `docNumber` |
+| `consulta-full` | Consulta full (todo en uno) | 4 | `placa`, `docType`, `docNumber` |
 | `consulta-placa` | Ficha técnica, SOAT y tecnomecánica por placa | 10 | `placa` |
 | `vehiculo-basico` | Vehículo básico (liviano) | 1 | `placa`, `docType`, `docNumber` |
 | `apto-traspaso` | Apto para traspaso | 1 | `placa`, `docType`, `docNumber` |
